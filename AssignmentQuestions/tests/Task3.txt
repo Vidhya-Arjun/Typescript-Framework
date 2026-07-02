@@ -1,0 +1,37 @@
+Q2. Look at the two TypeScript snippets below.
+ Both are valid but behave differently. 
+ Explain the difference between them and describe a real scenario in 
+ Playwright automation where you would choose one over the other.
+
+ // Snippet A
+let seatCount: number | null = null;
+
+seatCount can be either a number or null.
+This is useful when you want to represent “no value yet” or “not available” distinctly from 0
+
+
+Use number | null (Snippet A)  
+When the seat count is fetched asynchronously and may not exist yet.
+Example:
+
+let seatCount: number | null = null;
+seatCount = await getSeatsAvailable(page); // might return null if element missing
+if (seatCount === null) {
+  throw new Error("Seat count not found on page");
+}
+
+// Snippet B
+
+let seatCount: number = 0;
+
+seatCount is always a number.
+Initializing with 0 means you’re treating “no seats yet” as zero seats.
+
+Use number = 0 (Snippet B)  
+When you want a default starting value and treat “not loaded” as zero.
+Example:
+
+let seatCount: number = 0;
+seatCount = await getSeatsAvailable(page) ?? 0; // fallback to 0 if null
+await expect(seatCount).toBeGreaterThan(0);
+

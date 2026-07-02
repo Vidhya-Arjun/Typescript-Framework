@@ -1,0 +1,6 @@
+Q1. You have a large Playwright automation project written in JavaScript. Your team lead asks you to migrate it to TypeScript. List three concrete benefits this migration brings specifically to a Playwright automation project — not just generic TypeScript benefits, but ones that directly improve how you write, maintain, or debug tests.
+
+            - Typed fixtures, 
+            - Safer assertions, and 
+            - Refactor‑proof page objects 
+are the three concrete benefits that directly improve how you write, maintain, and debug Playwright tests once you migrate to TypeScript.

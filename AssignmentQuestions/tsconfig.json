@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",              // Modern JS features for Playwright
+    "module": "CommonJS",            // Node.js module system
+    "moduleResolution": "Node",      // Resolve imports like Node
+    "strict": true,                  // Enforce strict type checking
+    "esModuleInterop": true,         // Allow default imports from CommonJS
+    "types": ["@playwright/test"],   // Load Playwright’s type definitions
+    "outDir": "dist"                 // Compiled JS output folder
+  },
+  "include": ["**/*.ts"]
+}
